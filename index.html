@@ -60,13 +60,17 @@
     --shadow:0 10px 30px rgba(14,61,82,.10);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   body{
     font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
     color:var(--ink);background:var(--bg);line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none}
+  img{max-width:100%;height:auto}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .skip-link{position:absolute;left:-9999px;top:8px;z-index:1000;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+  .skip-link:focus{left:12px}
   .wrap{width:min(1120px,92%);margin-inline:auto}
   section{padding:84px 0}
   h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.15}
@@ -225,21 +229,24 @@
 </head>
 <body>
 
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
 <!-- ============ HEADER ============ -->
 <header>
   <div class="wrap nav">
-    <a href="#inicio"><img src="img/logo-dark.png" alt="WaterColombia"></a>
-    <nav class="nav-links" id="navLinks">
+    <a href="#inicio"><img src="img/logo-dark.png" width="640" height="189" alt="WaterColombia"></a>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#membranas">Membranas</a>
       <a href="#reactores">Reactores</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#contacto" class="btn">Contáctanos</a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menú">&#9776;</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú" aria-controls="navLinks" aria-expanded="false">&#9776;</button>
   </div>
 </header>
 
+<main id="contenido">
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
   <div class="wrap">
@@ -315,7 +322,7 @@
         </div>
       </div>
       <div style="background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:center;align-items:center;padding:32px">
-        <img src="img/membrana-modulo.jpg" alt="Módulo de membrana de ultrafiltración de fibra hueca Sterapore" loading="lazy" style="width:auto;max-width:100%;max-height:480px;box-shadow:none;border-radius:0">
+        <img src="img/membrana-modulo.jpg" width="530" height="868" alt="Módulo de membrana de ultrafiltración de fibra hueca Sterapore" loading="lazy" style="width:auto;max-width:100%;max-height:480px;box-shadow:none;border-radius:0">
       </div>
     </div>
   </div>
@@ -328,7 +335,7 @@
     <h2>Agua cruda, licor mezclado<br>y agua tratada con membranas MBR</h2>
 
     <div class="mem-grid" style="align-items:start">
-      <img src="img/agua-tratada-mbr.jpg" alt="Comparación de muestras de agua cruda, licor mezclado y agua tratada con membranas MBR, totalmente clara" loading="lazy">
+      <img src="img/agua-tratada-mbr.jpg" width="1672" height="941" alt="Comparación de muestras de agua cruda, licor mezclado y agua tratada con membranas MBR, totalmente clara" loading="lazy">
       <div>
         <p class="lead">Muestras reales tomadas sobre una de nuestras plantas en operación: agua cruda, licor mezclado de la etapa biológica y el permeado final de la membrana MBR, listo para reúso.</p>
       </div>
@@ -355,7 +362,7 @@
         <p class="note">Diseño a la medida según caudal, carga y norma de vertimiento aplicable. Solicita un dimensionamiento para tu caso.</p>
         <a href="#contacto" class="btn" style="margin-top:20px">Cotizar sistema</a>
       </div>
-      <img src="img/reactor-uasb.jpg" alt="Reactor anaerobio UASB con planta de lodos activados y alimentación solar" loading="lazy">
+      <img src="img/reactor-uasb.jpg" width="1200" height="900" alt="Reactor anaerobio UASB con planta de lodos activados y alimentación solar" loading="lazy">
     </div>
   </div>
 </section>
@@ -368,19 +375,19 @@
 
     <div class="proj-grid">
       <div class="proj">
-        <img src="img/hero-mbr.jpg" alt="Planta MBR en acero inoxidable" loading="lazy">
+        <img src="img/hero-mbr.jpg" width="1500" height="1507" alt="Planta MBR en acero inoxidable" loading="lazy">
         <span>MBR<br>Biorreactor de membranas<small>Tratamiento de agua residual para reúso, monitoreo/control online</small></span>
       </div>
       <div class="proj">
-        <img src="img/planta-daf-sbr.jpg" alt="Planta DAF + SBR" loading="lazy">
+        <img src="img/planta-daf-sbr.jpg" width="1100" height="534" alt="Planta DAF + SBR" loading="lazy">
         <span>Fisicoquímico + SBR<small>Flotación por aire disuelto y reactor secuencial</small></span>
       </div>
       <div class="proj">
-        <img src="img/skid-oi.jpg" alt="Skid de ultrafiltración" loading="lazy">
+        <img src="img/skid-oi.jpg" width="1195" height="896" alt="Skid de ultrafiltración" loading="lazy">
         <span>Ultrafiltración<small>Skid compacto de potabilización de agua</small></span>
       </div>
       <div class="proj">
-        <img src="img/ptap-oi.jpg" alt="Planta potabilizadora con ósmosis inversa" loading="lazy">
+        <img src="img/ptap-oi.jpg" width="713" height="534" alt="Planta potabilizadora con ósmosis inversa" loading="lazy">
         <span>Potabilización con OI<small>Planta de agua potable · membranas + control</small></span>
       </div>
     </div>
@@ -445,10 +452,12 @@
   </div>
 </section>
 
+</main>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <img src="img/logo-footer.png" alt="WaterColombia">
+    <img src="img/logo-footer.png" width="800" height="295" alt="WaterColombia">
     <p>© <span id="year"></span> Water Treatment Engineering SAS · WaterColombia</p>
     <p style="margin-top:10px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:.82rem">
       <a href="legal/terminos.html">Términos y Condiciones</a>
@@ -499,7 +508,7 @@
     const raw = 'Afganistán|93|AF;Albania|355|AL;Alemania|49|DE;Andorra|376|AD;Angola|244|AO;Anguila|1|AI;Antigua y Barbuda|1|AG;Arabia Saudita|966|SA;Argelia|213|DZ;Argentina|54|AR;Armenia|374|AM;Aruba|297|AW;Australia|61|AU;Austria|43|AT;Azerbaiyán|994|AZ;Bahamas|1|BS;Bangladés|880|BD;Barbados|1|BB;Baréin|973|BH;Bélgica|32|BE;Belice|501|BZ;Benín|229|BJ;Bermudas|1|BM;Bielorrusia|375|BY;Birmania (Myanmar)|95|MM;Bolivia|591|BO;Bonaire|599|BQ;Bosnia y Herzegovina|387|BA;Botsuana|267|BW;Brasil|55|BR;Brunéi|673|BN;Bulgaria|359|BG;Burkina Faso|226|BF;Burundi|257|BI;Bután|975|BT;Cabo Verde|238|CV;Camboya|855|KH;Camerún|237|CM;Canadá|1|CA;Catar|974|QA;Chad|235|TD;Chile|56|CL;China|86|CN;Chipre|357|CY;Colombia|57|CO;Comoras|269|KM;Congo|242|CG;Corea del Norte|850|KP;Corea del Sur|82|KR;Costa de Marfil|225|CI;Costa Rica|506|CR;Croacia|385|HR;Cuba|53|CU;Curazao|599|CW;Dinamarca|45|DK;Dominica|1|DM;Ecuador|593|EC;Egipto|20|EG;El Salvador|503|SV;Emiratos Árabes Unidos|971|AE;Eritrea|291|ER;Eslovaquia|421|SK;Eslovenia|386|SI;España|34|ES;Estados Unidos|1|US;Estonia|372|EE;Esuatini|268|SZ;Etiopía|251|ET;Filipinas|63|PH;Finlandia|358|FI;Fiyi|679|FJ;Francia|33|FR;Gabón|241|GA;Gambia|220|GM;Georgia|995|GE;Ghana|233|GH;Gibraltar|350|GI;Granada|1|GD;Grecia|30|GR;Groenlandia|299|GL;Guadalupe|590|GP;Guam|1|GU;Guatemala|502|GT;Guayana Francesa|594|GF;Guernsey|44|GG;Guinea|224|GN;Guinea Ecuatorial|240|GQ;Guinea-Bisáu|245|GW;Guyana|592|GY;Haití|509|HT;Honduras|504|HN;Hong Kong|852|HK;Hungría|36|HU;India|91|IN;Indonesia|62|ID;Irak|964|IQ;Irán|98|IR;Irlanda|353|IE;Isla de Man|44|IM;Islandia|354|IS;Islas Caimán|1|KY;Islas Cook|682|CK;Islas Feroe|298|FO;Islas Malvinas|500|FK;Islas Marianas del Norte|1|MP;Islas Marshall|692|MH;Islas Salomón|677|SB;Islas Turcas y Caicos|1|TC;Islas Vírgenes Británicas|1|VG;Islas Vírgenes de EE. UU.|1|VI;Israel|972|IL;Italia|39|IT;Jamaica|1|JM;Japón|81|JP;Jersey|44|JE;Jordania|962|JO;Kazajistán|7|KZ;Kenia|254|KE;Kirguistán|996|KG;Kiribati|686|KI;Kosovo|383|XK;Kuwait|965|KW;Laos|856|LA;Lesoto|266|LS;Letonia|371|LV;Líbano|961|LB;Liberia|231|LR;Libia|218|LY;Liechtenstein|423|LI;Lituania|370|LT;Luxemburgo|352|LU;Macao|853|MO;Macedonia del Norte|389|MK;Madagascar|261|MG;Malasia|60|MY;Malaui|265|MW;Maldivas|960|MV;Malí|223|ML;Malta|356|MT;Marruecos|212|MA;Martinica|596|MQ;Mauricio|230|MU;Mauritania|222|MR;Mayotte|262|YT;México|52|MX;Micronesia|691|FM;Moldavia|373|MD;Mónaco|377|MC;Mongolia|976|MN;Montenegro|382|ME;Montserrat|1|MS;Mozambique|258|MZ;Namibia|264|NA;Nauru|674|NR;Nepal|977|NP;Nicaragua|505|NI;Níger|227|NE;Nigeria|234|NG;Niue|683|NU;Noruega|47|NO;Nueva Caledonia|687|NC;Nueva Zelanda|64|NZ;Omán|968|OM;Países Bajos|31|NL;Pakistán|92|PK;Palaos|680|PW;Palestina|970|PS;Panamá|507|PA;Papúa Nueva Guinea|675|PG;Paraguay|595|PY;Perú|51|PE;Polinesia Francesa|689|PF;Polonia|48|PL;Portugal|351|PT;Puerto Rico|1|PR;Reino Unido|44|GB;República Centroafricana|236|CF;República Checa|420|CZ;República Democrática del Congo|243|CD;República Dominicana|1|DO;Reunión|262|RE;Ruanda|250|RW;Rumanía|40|RO;Rusia|7|RU;Samoa|685|WS;Samoa Americana|1|AS;San Cristóbal y Nieves|1|KN;San Marino|378|SM;San Martín (parte holandesa)|1|SX;San Pedro y Miquelón|508|PM;San Vicente y las Granadinas|1|VC;Santa Elena|290|SH;Santa Lucía|1|LC;Santo Tomé y Príncipe|239|ST;Senegal|221|SN;Serbia|381|RS;Seychelles|248|SC;Sierra Leona|232|SL;Singapur|65|SG;Siria|963|SY;Somalia|252|SO;Sri Lanka|94|LK;Sudáfrica|27|ZA;Sudán|249|SD;Sudán del Sur|211|SS;Suecia|46|SE;Suiza|41|CH;Surinam|597|SR;Tailandia|66|TH;Taiwán|886|TW;Tanzania|255|TZ;Tayikistán|992|TJ;Timor Oriental|670|TL;Togo|228|TG;Tokelau|690|TK;Tonga|676|TO;Trinidad y Tobago|1|TT;Túnez|216|TN;Turkmenistán|993|TM;Turquía|90|TR;Tuvalu|688|TV;Ucrania|380|UA;Uganda|256|UG;Uruguay|598|UY;Uzbekistán|998|UZ;Vanuatu|678|VU;Vaticano|379|VA;Venezuela|58|VE;Vietnam|84|VN;Wallis y Futuna|681|WF;Yemen|967|YE;Yibuti|253|DJ;Zambia|260|ZM;Zimbabue|263|ZW';
     const list = raw.split(';').map(s => { const p = s.split('|'); return {name:p[0], code:p[1], iso:p[2]}; });
     list.sort((a,b) => (a.iso==='CO' ? -1 : b.iso==='CO' ? 1 : a.name.localeCompare(b.name,'es')));
-    sel.innerHTML = '';
+    sel.replaceChildren();
     list.forEach(c => {
       const o = document.createElement('option');
       o.value = c.iso;
@@ -612,8 +621,10 @@
   }
   // Menú móvil
   const t = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
-  t.addEventListener('click', () => n.classList.toggle('open'));
-  n.querySelectorAll('a').forEach(a => a.addEventListener('click', () => n.classList.remove('open')));
+  const setMenu = open => { n.classList.toggle('open', open); t.setAttribute('aria-expanded', String(open)); };
+  t.addEventListener('click', () => setMenu(!n.classList.contains('open')));
+  n.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && n.classList.contains('open')){ setMenu(false); t.focus(); } });
 
   // Contador de años: 1 -> 20, rápido al inicio y desacelerando (easeOutCubic)
   (function(){
