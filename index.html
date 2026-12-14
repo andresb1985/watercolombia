@@ -42,11 +42,12 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-mbr.webp" as="image" type="image/webp">
 
 <style>
+  /* Inter (OFL) alojada en el sitio: sin peticiones a Google Fonts */
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   :root{
     --navy:#0e3d52;
     --teal:#12667f;
@@ -104,6 +105,7 @@
   .hero{
     position:relative;color:#fff;overflow:hidden;
     background:linear-gradient(180deg,rgba(9,40,54,.78),rgba(9,40,54,.62)),url('img/hero-mbr.jpg') center 30%/cover no-repeat;
+    background:linear-gradient(180deg,rgba(9,40,54,.78),rgba(9,40,54,.62)),image-set(url('img/hero-mbr.webp') type('image/webp'),url('img/hero-mbr.jpg') type('image/jpeg')) center 30%/cover no-repeat;
   }
   .hero .wrap{padding:104px 0 110px}
   .hero h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:20ch}
@@ -322,7 +324,7 @@
         </div>
       </div>
       <div style="background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:center;align-items:center;padding:32px">
-        <img src="img/membrana-modulo.jpg" width="530" height="868" alt="Módulo de membrana de ultrafiltración de fibra hueca Sterapore" loading="lazy" style="width:auto;max-width:100%;max-height:480px;box-shadow:none;border-radius:0">
+        <picture><source srcset="img/membrana-modulo.webp" type="image/webp"><img src="img/membrana-modulo.jpg" width="530" height="868" alt="Módulo de membrana de ultrafiltración de fibra hueca Sterapore" loading="lazy" style="width:auto;max-width:100%;max-height:480px;box-shadow:none;border-radius:0"></picture>
       </div>
     </div>
   </div>
@@ -335,7 +337,7 @@
     <h2>Agua cruda, licor mezclado<br>y agua tratada con membranas MBR</h2>
 
     <div class="mem-grid" style="align-items:start">
-      <img src="img/agua-tratada-mbr.jpg" width="1672" height="941" alt="Comparación de muestras de agua cruda, licor mezclado y agua tratada con membranas MBR, totalmente clara" loading="lazy">
+      <picture><source srcset="img/agua-tratada-mbr.webp" type="image/webp"><img src="img/agua-tratada-mbr.jpg" width="1672" height="941" alt="Comparación de muestras de agua cruda, licor mezclado y agua tratada con membranas MBR, totalmente clara" loading="lazy"></picture>
       <div>
         <p class="lead">Muestras reales tomadas sobre una de nuestras plantas en operación: agua cruda, licor mezclado de la etapa biológica y el permeado final de la membrana MBR, listo para reúso.</p>
       </div>
@@ -362,7 +364,7 @@
         <p class="note">Diseño a la medida según caudal, carga y norma de vertimiento aplicable. Solicita un dimensionamiento para tu caso.</p>
         <a href="#contacto" class="btn" style="margin-top:20px">Cotizar sistema</a>
       </div>
-      <img src="img/reactor-uasb.jpg" width="1200" height="900" alt="Reactor anaerobio UASB con planta de lodos activados y alimentación solar" loading="lazy">
+      <picture><source srcset="img/reactor-uasb.webp" type="image/webp"><img src="img/reactor-uasb.jpg" width="1200" height="900" alt="Reactor anaerobio UASB con planta de lodos activados y alimentación solar" loading="lazy"></picture>
     </div>
   </div>
 </section>
@@ -375,19 +377,19 @@
 
     <div class="proj-grid">
       <div class="proj">
-        <img src="img/hero-mbr.jpg" width="1500" height="1507" alt="Planta MBR en acero inoxidable" loading="lazy">
+        <picture><source srcset="img/hero-mbr.webp" type="image/webp"><img src="img/hero-mbr.jpg" width="1500" height="1507" alt="Planta MBR en acero inoxidable" loading="lazy"></picture>
         <span>MBR<br>Biorreactor de membranas<small>Tratamiento de agua residual para reúso, monitoreo/control online</small></span>
       </div>
       <div class="proj">
-        <img src="img/planta-daf-sbr.jpg" width="1100" height="534" alt="Planta DAF + SBR" loading="lazy">
+        <picture><source srcset="img/planta-daf-sbr.webp" type="image/webp"><img src="img/planta-daf-sbr.jpg" width="1100" height="534" alt="Planta DAF + SBR" loading="lazy"></picture>
         <span>Fisicoquímico + SBR<small>Flotación por aire disuelto y reactor secuencial</small></span>
       </div>
       <div class="proj">
-        <img src="img/skid-oi.jpg" width="1195" height="896" alt="Skid de ultrafiltración" loading="lazy">
+        <picture><source srcset="img/skid-oi.webp" type="image/webp"><img src="img/skid-oi.jpg" width="1195" height="896" alt="Skid de ultrafiltración" loading="lazy"></picture>
         <span>Ultrafiltración<small>Skid compacto de potabilización de agua</small></span>
       </div>
       <div class="proj">
-        <img src="img/ptap-oi.jpg" width="713" height="534" alt="Planta potabilizadora con ósmosis inversa" loading="lazy">
+        <picture><source srcset="img/ptap-oi.webp" type="image/webp"><img src="img/ptap-oi.jpg" width="713" height="534" alt="Planta potabilizadora con ósmosis inversa" loading="lazy"></picture>
         <span>Potabilización con OI<small>Planta de agua potable · membranas + control</small></span>
       </div>
     </div>
